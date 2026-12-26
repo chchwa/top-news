@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kalil0321/reverse-api-engineer 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>kalil0321/reverse-api-engineer</h1>
+<p class="muted">Python｜★ 11,467（本週 +3,416）｜授權 MIT｜建立 2025-12-23｜<a href="https://github.com/kalil0321/reverse-api-engineer">GitHub</a></p>
+<p><span class='tag'>（無 topics）</span></p>
+<h2>能做什麼</h2><p>把網站「逆向」成 API 用戶端：你給網站和目標，瀏覽器（你手動或 AI agent 驅動）操作時錄下網路流量（HAR），再由你設定的模型讀流量、產生 Python／TS／Go／Java 等語言的型別化用戶端。</p>
+<h2>解決什麼問題</h2><p>手動開 DevTools 複製 cURL、拼湊用戶端很費時；這個工具把「觀察流量→寫 client」自動化。</p>
+<h2>適用場景</h2><ul><li>內部舊系統沒有正式 API，需要整合時（自家系統）</li><li>把自己常用的後台操作變成腳本</li><li>為 QA 快速產生 API 呼叫樣本</li></ul>
+<h2>建議使用方式</h2><div class="card">只用在有權限的系統（自家內部系統、自己的網站）。網站若有後台操作想自動化，可用 manual 模式錄自己的流程產生 client。README 提醒：錄下的檔案會含該視窗網站的 cookie 與 token，請當機密處理，不要進 Git。設定檔可設 ollama_base_url，可接本機模型。</div>
+<h2>運作原理</h2><p>三種模式：manual（你操作）、agent（AI 透過 Playwright／Chrome DevTools MCP 或 Vercel agent-browser 自己操作）、engineer（對既有 HAR 重新生成）。擷取 → HAR → LLM 解析端點 → 輸出 api_client.py、README、example_usage.py 到 ./scripts/&lt;任務名&gt;/。</p><div class="flow"><span>網站＋目標</span><b>→</b><span>瀏覽器擷取（手動／agent）</span><b>→</b><span>HAR 檔</span><b>→</b><span>LLM 分析端點</span><b>→</b><span>型別化 API client</span></div>
+<h2>快速上手</h2><pre>uv tool install reverse-api-engineer   # 或 pip install reverse-api-engineer</pre><pre>npx skills add kalil0321/reverse-api-engineer</pre><pre>reverse-api-engineer
+&gt; fetch all apple jobs from their careers page</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未閱讀 Python 原始碼；未核實各模型 provider 的完整清單（README 設定範例含 claude_code_model、ollama_base_url、opencode_model 等）。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、skills/reverse-api-engineer/SKILL.md（確認存在）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

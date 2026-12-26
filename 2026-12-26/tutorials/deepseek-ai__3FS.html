@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deepseek-ai/3FS 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>deepseek-ai/3FS</h1>
+<p class="muted">C++｜★ 12,806（本週 +2,094）｜授權 MIT｜建立 2025-02-27｜<a href="https://github.com/deepseek-ai/3FS">GitHub</a></p>
+<p><span class='tag'>ai-infra</span><span class='tag'>distributed-file-system</span><span class='tag'>erasure-coding</span><span class='tag'>kvcache</span><span class='tag'>rdma</span></p>
+<h2>能做什麼</h2><p>Fire-Flyer File System：為 AI 訓練與推論設計的高效能分散式檔案系統，利用 SSD 與 RDMA 網路提供共享儲存層。vnext 分支新增 erasure coding 與專用 KVCache 用戶端。</p>
+<h2>解決什麼問題</h2><p>大規模訓練的資料載入、checkpoint、推論 KVCache 都需要極高頻寬與隨機存取；傳統 NAS 撐不住。3FS 以分離式架構匯集數千顆 SSD 頻寬，並保持強一致性。</p>
+<h2>適用場景</h2><ul><li>多節點 GPU 訓練的 dataloader 與 checkpoint</li><li>大型 LLM 服務的 KVCache 外存（README：300 節點存約 100 PiB KVCache）</li><li>資料前處理產生的大量中間檔</li></ul>
+<h2>建議使用方式</h2><div class="card">對單機或小型團隊的規模沒有直接用途（需 x86_64 SSE4.2/AVX2 或 ARMv8-A LSE 主機與 RDMA 網路）。建議當作架構參考：CRAQ 鏈式複寫、無狀態 metadata＋FoundationDB 交易 KV、USRBIO 使用者空間 I/O，這些設計可用在評估大型系統儲存方案時。</div>
+<h2>運作原理</h2><p>資料面：storage 節點以 Chain Replication with Apportioned Queries（CRAQ）維持強一致；metadata 服務無狀態，背後用交易型 KV（如 FoundationDB）；用戶端可走 FUSE、USRBIO（ring-based 使用者空間 I/O）或原生檔案系統／blob 用戶端；KVCache 用戶端直接走 chunk API。</p><div class="flow"><span>應用（訓練／推論）</span><b>→</b><span>FUSE / USRBIO / 原生用戶端</span><b>→</b><span>無狀態 Meta 服務 ↔ FoundationDB</span><b>→</b><span>Storage 節點（CRAQ 鏈）</span><b>→</b><span>SSD × N（RDMA 網路）</span></div>
+<h2>快速上手</h2><pre>git submodule update --init --recursive</pre><pre>docker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker</pre><pre>docker run --rm -it -v &quot;$PWD&quot;:/workspace -w /workspace 3fs-build-env:dev bash</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未閱讀 src/ 下各元件原始碼與論文 PDF；效能數字為 README 所述 DeepSeek 自家叢集數據，未獨立驗證。預設分支為 vnext。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、docker/Dockerfile.build-env（確認存在）（raw.githubusercontent.com，預設分支 vnext）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

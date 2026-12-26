@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leonxlnx/cinetic 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>Leonxlnx/cinetic</h1>
+<p class="muted">TypeScript｜★ 12,892（本週 +9,476）｜授權 MIT｜建立 2026-09-28｜<a href="https://github.com/Leonxlnx/cinetic">GitHub</a></p>
+<p><span class='tag'>agent-skills</span><span class='tag'>claude-code</span><span class='tag'>claude-skills</span><span class='tag'>launch-video</span><span class='tag'>motion-design</span><span class='tag'>remotion</span></p>
+<h2>能做什麼</h2><p>Cinetic v3 是給 coding agent 用的「動態設計 skill」。你給一段 brief（發表會、功能示範、產品更新、解說），Cinetic Studio 會協助 agent 寫腳本、做動畫、配樂剪輯並檢查輸出；最後拿到影片＋可修改的程式碼。</p>
+<h2>解決什麼問題</h2><p>做產品發表影片通常要動畫師與剪輯師；這個 repo 把「導演知識」寫成 skill（SKILL.md＋references），讓 agent 能產出節奏、字體、轉場都有規則的影片，而且改一個詞就能重 render。</p>
+<h2>適用場景</h2><ul><li>內部系統上線的 20–30 秒功能介紹影片</li><li>客戶提案的產品示範短片</li><li>技術概念解說動畫（README 範例：解釋為何不是每月都有日蝕）</li></ul>
+<h2>建議使用方式</h2><div class="card">適合用 Claude Code 等 agent 開發網站的人：網站上線時，可讓 agent 依網站實際畫面做 20 秒功能片。先在獨立專案裡試，不要放進主 repo；render 需要本機 Python 3.10+ 與 FFmpeg。</div>
+<h2>運作原理</h2><p>SKILL.md 規定交付物（可播放影片＋可重建原始碼）、預設 1920×1080／60fps、依 brief 類型選擇導演手法（launch／update／visual article／walkthrough），並引用 references/ 內的效果、節奏指南；scripts/ 內有 fx_preview.py（效果預覽）、tempo.py（節奏分析）。Claude Code／Codex 外掛另含 Cinetic 2 的 Remotion 套件。</p><div class="flow"><span>你的 brief</span><b>→</b><span>Agent 載入 cinetic-studio skill</span><b>→</b><span>寫腳本＋排時間軸</span><b>→</b><span>Remotion／本機工具 render</span><b>→</b><span>tempo/匯出檢查</span><b>→</b><span>影片＋原始碼</span></div>
+<h2>快速上手</h2><pre>npx skills add Leonxlnx/cinetic --skill cinetic-studio</pre><pre># Claude Code 內（一次一行）
+/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic</pre><pre>python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未逐檔閱讀 references/ 與 Remotion 套件原始碼；授權為 MIT（API）。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、skills/cinetic-studio/SKILL.md（前 25 行）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HKUDS/Vibe-Trading 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>HKUDS/Vibe-Trading</h1>
+<p class="muted">Python｜★ 43,724（本週 +3,183）｜授權 MIT｜建立 2026-04-01｜<a href="https://github.com/HKUDS/Vibe-Trading">GitHub</a></p>
+<p><span class='tag'>ai-agent</span><span class='tag'>algorithmic-trading</span><span class='tag'>backtesting</span><span class='tag'>mcp</span><span class='tag'>multi-agent</span></p>
+<h2>能做什麼</h2><p>個人交易研究 agent：把金融問題轉成研究報告、可執行的回測、模擬盤；有 CLI、Web（Docker）、HTTP API 與 MCP server。也能在你授權的券商通道內下單（README 標註為實驗性）。</p>
+<h2>解決什麼問題</h2><p>一般人要做回測得寫程式、找資料源；它用自然語言驅動，內建 25 種行情來源與自動備援（台股以外的 A 股、港股、美股、加密貨幣等）。</p>
+<h2>適用場景</h2><ul><li>驗證投資想法的回測（例：均線交叉 vs 買進持有）</li><li>持倉回撤分析（Risk X-Ray）</li><li>排程產生研究簡報</li></ul>
+<h2>建議使用方式</h2><div class="card">適合做量化研究、投資學習或金融數據分析的人：可當研究參考與 MCP 工具。agent/.env.example 支援 LANGCHAIN_PROVIDER=ollama，可接本機 Ollama。建議只用研究、回測、模擬盤；README 自己也說券商交易功能未經實盤驗證，不建議開啟實盤下單。資料源的行情未必涵蓋台股，需實測。</div>
+<h2>運作原理</h2><p>Plan（解析標的、區間）→ Ground（抓歷史 K 棒並檢查來源）→ Execute（寫策略並回測，run 目錄保存策略、成交、權益曲線）→ Validate（對照基準、看回撤與警告）→ Revisit（存入研究專案）。LLM 透過 LangChain provider 設定切換（OpenRouter／OpenAI／Anthropic／Ollama／Claude CLI 等）。</p><div class="flow"><span>自然語言問題</span><b>→</b><span>Plan</span><b>→</b><span>Ground：抓行情（25 來源備援）</span><b>→</b><span>Execute：策略＋回測</span><b>→</b><span>Validate：對照基準</span><b>→</b><span>報告／模擬盤</span></div>
+<h2>快速上手</h2><pre>pip install vibe-trading-ai
+vibe-trading init
+vibe-trading</pre><pre>git clone https://github.com/HKUDS/Vibe-Trading.git
+cd Vibe-Trading
+cp agent/.env.example agent/.env
+docker compose up --build   # http://localhost:8899</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>README 約 137KB，主要讀功能、Quick Start、API／MCP 與免責段；未逐檔讀原始碼與回測引擎實作。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、agent/.env.example（provider 段落）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

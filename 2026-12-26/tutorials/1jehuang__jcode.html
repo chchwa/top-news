@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1jehuang/jcode 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>1jehuang/jcode</h1>
+<p class="muted">Rust｜★ 24,088（本週 +1,402）｜授權 MIT｜建立 2026-01-05｜<a href="https://github.com/1jehuang/jcode">GitHub</a></p>
+<p><span class='tag'>ai-coding-agent</span><span class='tag'>cli</span><span class='tag'>coding-agent</span><span class='tag'>mcp</span><span class='tag'>tui</span></p>
+<h2>能做什麼</h2><p>Rust 寫的 coding agent harness：多個 agent 共用一個背景行程，主打低記憶體與多 agent 協作（swarm），支援 Claude OAuth、OpenAI Codex OAuth 等多家 provider。</p>
+<h2>解決什麼問題</h2><p>同時跑多個 coding agent 很吃記憶體、又容易互相改壞檔案；jcode 由伺服器協調：A 改了 B 讀過的檔案時通知 B，agent 之間可私訊或廣播。</p>
+<h2>適用場景</h2><ul><li>同一 repo 平行跑多個 agent 做不同模組</li><li>讓主 agent 自己開 swarm 分派工作</li><li>重視終端機啟動速度的日常開發</li></ul>
+<h2>建議使用方式</h2><div class="card">適合正在設計多 agent 開發流程的人，可作為「協調者／工作者」機制的參考。README 的效能比較是作者自測數據（與 Claude Code、Codex 等的 RAM／啟動時間），請自行驗證。README 未提到 Ollama／本機模型支援，能否接 oMLX 等本機推論伺服器未能核實。</div>
+<h2>運作原理</h2><p>一個共享背景 daemon 管理多個 session；swarm 工具讓 agent 產生隊友，主 agent 轉為 coordinator；伺服器追蹤檔案讀寫衝突並通知；self-dev 模式可讓 agent 修改並重新編譯 jcode 本身。Cargo workspace 含 crates/jcode-agent-runtime 等。</p><div class="flow"><span>多個 jcode session</span><b>→</b><span>共享 daemon（server）</span><b>→</b><span>檔案變更通知／訊息通道</span><b>→</b><span>Coordinator ↔ Workers</span></div>
+<h2>快速上手</h2><pre>curl -fsSL https://jcode.sh/install | bash
+jcode</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>安裝方式為 curl | bash 下載執行，執行前請先自行檢視腳本；未讀 Rust 原始碼細節。open issues 達 1,391（API）。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、Cargo.toml（workspace）（raw.githubusercontent.com，預設分支 master）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

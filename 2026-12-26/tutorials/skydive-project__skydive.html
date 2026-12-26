@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>skydive-project/skydive 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>skydive-project/skydive</h1>
+<p class="muted">Go｜★ 3,322（本週 +270）｜授權 Apache-2.0｜建立 2015-10-20｜<a href="https://github.com/skydive-project/skydive">GitHub</a></p>
+<p><span class='tag'>ebpf</span><span class='tag'>network-topology</span><span class='tag'>packet-analyzer</span><span class='tag'>traffic-monitoring</span></p>
+<h2>能做什麼</h2><p>即時網路拓樸與協定分析器：agent 收集拓樸與流量，送到中央 analyzer，存 Elasticsearch，可用 Gremlin 查詢、追蹤流量路徑。</p>
+<h2>解決什麼問題</h2><p>在 VM／容器環境中看清楚網路連線與流量走向。</p>
+<h2>適用場景</h2><ul><li>容器網路疑難排解</li><li>OpenStack／K8s 網路可視化</li><li>流量歷史分析</li></ul>
+<h2>建議使用方式</h2><div class="card">對中小型團隊關聯低。注意 API 顯示最後 push 為 2025-09-19，近一年無更新，本週上榜不代表活躍維護；正式採用前請評估維護狀態。</div>
+<h2>運作原理</h2><p>各主機 agent（eBPF／pcap 等，見 topics）擷取拓樸與 flow → analyzer 彙整 → Elasticsearch 保存歷史 → Web UI／CLI／REST API 查詢（Gremlin）。</p><div class="flow"><span>主機 Agent 擷取</span><b>→</b><span>Analyzer</span><b>→</b><span>Elasticsearch 歷史</span><b>→</b><span>Web UI / Gremlin 查詢</span></div>
+<h2>快速上手</h2><pre>docker run -d --privileged --pid=host --net=host -p 8082:8082 -p 8081:8081 \
+  -e SKYDIVE_ANALYZER_LISTEN=0.0.0.0:8082 \
+  -v /var/run/docker.sock:/var/run/docker.sock -v /run/netns:/var/run/netns \
+  skydive/skydive allinone</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>需 privileged 權限；未讀原始碼。</p>
+<h2>資料來源</h2><p><small>讀取：README.md（raw.githubusercontent.com，預設分支 master）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

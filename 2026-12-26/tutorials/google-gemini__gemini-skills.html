@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>google-gemini/gemini-skills 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>google-gemini/gemini-skills</h1>
+<p class="muted">Python｜★ 8,203（本週 +2,406）｜授權 Apache-2.0｜建立 2026-02-06｜<a href="https://github.com/google-gemini/gemini-skills">GitHub</a></p>
+<p><span class='tag'>gemini</span><span class='tag'>gemini-api</span><span class='tag'>skills</span></p>
+<h2>能做什麼</h2><p>Google 官方整理的 Gemini API agent skills（gemini-api-dev、gemini-api-cli、gemini-embeddings-rag、gemini-live-api-dev 等），讓 coding agent 寫 Gemini 程式時用到最新 SDK 與最佳實務。</p>
+<h2>解決什麼問題</h2><p>模型訓練後 SDK 會變，agent 常寫出過時的 API 呼叫；skill 把最新用法注入 context。README 稱加入後正確率提升到 87%（Gemini 3 Flash）與 96%（Gemini 3.1 Pro）。</p>
+<h2>適用場景</h2><ul><li>用 Claude Code 寫需要呼叫 Gemini API 的功能</li><li>建 Gemini embedding＋File Search 的 RAG</li><li>即時語音／視訊 Live API 原型</li></ul>
+<h2>建議使用方式</h2><div class="card">開發「讓使用者自選 AI 模型」的應用時，若要支援 Gemini，裝 gemini-api-dev skill 再讓 agent 寫串接，可減少 SDK 過時錯誤。也可當自己撰寫 agent skill 時的格式參考。</div>
+<h2>運作原理</h2><p>每個 skill 是一個資料夾（如 skills/gemini-api-dev/SKILL.md）＋參考文件；agent 依 SKILL.md 的描述決定何時載入，載入後依內文產生程式。可透過 Vercel skills CLI、Context7、Claude Code plugin marketplace、Codex plugin 等安裝。</p><div class="flow"><span>你下指令（要用 Gemini）</span><b>→</b><span>Agent 比對 skill 描述</span><b>→</b><span>載入 SKILL.md＋參考</span><b>→</b><span>產生最新 SDK 寫法</span></div>
+<h2>快速上手</h2><pre>npx skills add google-gemini/gemini-skills --list</pre><pre># Claude Code 內
+/plugin marketplace add google-gemini/gemini-skills
+/plugin install gemini-skills@gemini-skills</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未逐一閱讀每個 SKILL.md 內容；README 註明非 Google 官方支援產品。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、skills/gemini-api-dev/SKILL.md（確認存在）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

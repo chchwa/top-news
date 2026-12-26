@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>golang/go 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>golang/go</h1>
+<p class="muted">Go｜★ 138,554（本週 +413）｜授權 BSD-3-Clause｜建立 2014-08-19｜<a href="https://github.com/golang/go">GitHub</a></p>
+<p><span class='tag'>go</span><span class='tag'>golang</span><span class='tag'>programming-language</span></p>
+<h2>能做什麼</h2><p>Go 程式語言本體（GitHub 為鏡像，正本在 go.googlesource.com）。</p>
+<h2>解決什麼問題</h2><p>提供簡單、可靠、高效的系統程式語言與工具鏈。</p>
+<h2>適用場景</h2><ul><li>後端服務</li><li>CLI 工具</li><li>本週榜上的 hugo、gitea、trivy、kubernetes 皆以 Go 寫成</li></ul>
+<h2>建議使用方式</h2><div class="card">無需特別動作；若團隊要寫高效能小工具，或與 Gitea 等 Go 生態服務整合，Go 是自然選擇。</div>
+<h2>運作原理</h2><p>編譯器、標準庫與 go 工具鏈；README 指向 go.dev 的安裝與貢獻說明。</p><div class="flow"><span>原始碼</span><b>→</b><span>go build</span><b>→</b><span>單一執行檔</span></div>
+<h2>快速上手</h2><pre># 從 https://go.dev/dl/ 下載官方二進位，安裝說明見 https://go.dev/doc/install</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>README 僅 1.4KB，無架構說明。只在 Go 語言週榜出現（413 stars this week），未進非 AI 熱門前 10，但在成長榜第 6。</p>
+<h2>資料來源</h2><p><small>讀取：README.md（raw.githubusercontent.com，預設分支 master）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

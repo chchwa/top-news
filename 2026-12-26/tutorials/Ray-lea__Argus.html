@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ray-lea/Argus 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>Ray-lea/Argus</h1>
+<p class="muted">Rust｜★ 37,309（本週 +11,887）｜授權 AGPL-3.0｜建立 2026-10-12｜<a href="https://github.com/Ray-lea/Argus">GitHub</a></p>
+<p><span class='tag'>gpui</span><span class='tag'>process-manager</span><span class='tag'>system-monitor</span><span class='tag'>task-manager</span><span class='tag'>windows</span></p>
+<h2>能做什麼</h2><p>Windows 工作管理員替代品，Rust 直接呼叫 Windows 原生介面、GPUI Kit 畫介面。可看程序、效能、30 天資源歷史、檔案佔用、埠與連線，並可取代系統工作管理員。</p>
+<h2>解決什麼問題</h2><p>系統工作管理員只看最近 60 秒、看不到 CPU 溫度與磁碟健康、查檔案佔用要另開工具；Argus 整合這些。README 實測：頁面切換 28–52ms vs 系統 127–871ms。</p>
+<h2>適用場景</h2><ul><li>排查 Windows 主機的資源洩漏</li><li>查是哪個程序佔用檔案或埠</li><li>回看昨天某時刻最忙的程序</li></ul>
+<h2>建議使用方式</h2><div class="card">在 Windows 主機上自架服務（例如 Git 伺服器）的人，可用 Argus 的歷史回溯與埠查詢監控服務。它有唯讀 MCP（預設關閉），可讓本機 AI 查詢程序與效能，適合拿來做「AI 協助排查伺服器」。授權為 AGPL-3.0，若要改作再散布需留意。</div>
+<h2>運作原理</h2><p>資料層以 windows-rs 讀取程序、效能計數器、服務與啟動項；可選的 PawnIO 簽章驅動讀 CPU 溫度等感測器；歷史資料存在本機；UI 層 GPUI Kit 隨螢幕更新率繪製曲線；MCP 介面只開放唯讀查詢。</p><div class="flow"><span>Windows 原生 API／PawnIO 感測器</span><b>→</b><span>Rust 採集層</span><b>→</b><span>本機歷史資料庫</span><b>→</b><span>GPUI 介面</span><b>→</b><span>唯讀 MCP（可選）</span></div>
+<h2>快速上手</h2><pre># 從 GitHub Releases 或官網下載安裝版／免安裝版</pre><pre># 從原始碼（PowerShell）
+.\start.bat build</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>README 為簡體中文，未閱讀 docs/ 架構文件與原始碼；系統需求 Windows 10 22H2 以上。</p>
+<h2>資料來源</h2><p><small>讀取：README.md（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

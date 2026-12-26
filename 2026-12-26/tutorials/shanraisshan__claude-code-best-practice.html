@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>shanraisshan/claude-code-best-practice 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>shanraisshan/claude-code-best-practice</h1>
+<p class="muted">HTML｜★ 75,888（本週 +3,798）｜授權 MIT｜建立 2025-10-31｜<a href="https://github.com/shanraisshan/claude-code-best-practice">GitHub</a></p>
+<p><span class='tag'>agentic-coding</span><span class='tag'>claude-code</span><span class='tag'>context-engineering</span><span class='tag'>best-practices</span></p>
+<h2>能做什麼</h2><p>一份 Claude Code 的「功能地圖＋最佳實務」整理：subagents、commands、skills、hooks、MCP、plugins、memory、worktree、routines 等的位置與用法，外加各家開發工作流程比較與 84 則技巧。</p>
+<h2>解決什麼問題</h2><p>Claude Code 功能更新快，散落在官方文件與推文；這個 repo 集中整理成表格與範例（例如 Command → Agent → Skill 的 orchestration 範例）。</p>
+<h2>適用場景</h2><ul><li>團隊導入 Claude Code 的教材</li><li>檢查自家 CLAUDE.md／.claude/ 結構是否落後</li><li>比較 Spec Kit、Superpowers、BMAD 等工作流程</li></ul>
+<h2>建議使用方式</h2><div class="card">適合想整理自己 Claude Code 設定與多 agent 流程的人：README 的使用建議第 6 點是讓 Claude 讀 Tips 區後建議如何重構 CLAUDE.md。可 clone 後用 /weather-orchestrator 範例看 Command→Agent→Skill 的接法。</div>
+<h2>運作原理</h2><p>純文件型 repo（語言標 HTML）：README 為索引，.claude/ 下有實際的 agents、commands、skills 範例（如 .claude/commands/weather-orchestrator.md），示範 Research → Plan → Execute → Review → Ship 的流程樣式。</p><div class="flow"><span>/weather-orchestrator（Command）</span><b>→</b><span>呼叫 Subagent</span><b>→</b><span>Subagent 使用 Skill</span><b>→</b><span>回傳結果</span></div>
+<h2>快速上手</h2><pre>git clone https://github.com/shanraisshan/claude-code-best-practice
+cd claude-code-best-practice
+claude
+/weather-orchestrator</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>README 約 75KB，僅讀主要段落與目錄；表格內多數連結未逐一開啟。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、/.claude/commands/weather-orchestrator.md（確認存在）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

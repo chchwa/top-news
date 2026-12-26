@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>betterleaks/betterleaks 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>betterleaks/betterleaks</h1>
+<p class="muted">Go｜★ 3,705（本週 +321）｜授權 MIT｜建立 2026-02-03｜<a href="https://github.com/betterleaks/betterleaks">GitHub</a></p>
+<p><span class='tag'>（無 topics）</span></p>
+<h2>能做什麼</h2><p>密鑰掃描器：掃檔案系統、Git、容器映像；可驗證找到的金鑰是否有效、分析其身分與權限，並直接撤銷；也能即時遮蔽 log 中的憑證。可當 Go 函式庫嵌入。</p>
+<h2>解決什麼問題</h2><p>只找到疑似金鑰還不夠，要知道它是否還有效、權限多大；betterleaks 把「發現→驗證→撤銷」串起來。</p>
+<h2>適用場景</h2><ul><li>pre-commit／CI 擋密鑰</li><li>掃舊 repo 歷史</li><li>即時遮蔽應用 log</li></ul>
+<h2>建議使用方式</h2><div class="card">大量用 AI 生成程式的團隊，密鑰誤入 repo 的風險高：建議在 CI 加 betterleaks git，並對既有 repo 歷史掃一次。exit code 1 表示有發現，適合當 CI 關卡。revoke 會真的撤銷金鑰，執行前確認。</div>
+<h2>運作原理</h2><p>規則比對候選字串 → 信心分級 → analyze 以金鑰呼叫供應商 API 判斷有效性與權限 → 可 revoke；redact 以串流方式遮蔽。</p><div class="flow"><span>fs / git / container</span><b>→</b><span>規則比對</span><b>→</b><span>analyze 驗證權限</span><b>→</b><span>報告 / revoke / redact</span></div>
+<h2>快速上手</h2><pre>brew install betterleaks</pre><pre>betterleaks fs /path/to/target</pre><pre>betterleaks git /path/to/repo</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未讀原始碼；analyze 會把金鑰送往對應供應商驗證，敏感環境需評估。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、Makefile（確認存在）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

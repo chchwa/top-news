@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>fastrepl/anarlog 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>fastrepl/anarlog</h1>
+<p class="muted">Rust｜★ 14,452（本週 +3,757）｜授權 MIT｜建立 2024-12-09｜<a href="https://github.com/fastrepl/anarlog">GitHub</a></p>
+<p><span class='tag'>ai-notetaker</span><span class='tag'>byok</span><span class='tag'>local-first</span><span class='tag'>mcp</span><span class='tag'>meeting-notes</span><span class='tag'>whisper</span></p>
+<h2>能做什麼</h2><p>本機優先、開源的 AI 會議筆記本（Granola 替代品）：不派 bot 進會議，直接聽裝置音訊、可在本機轉錄，筆記存在本機 SQLite。</p>
+<h2>解決什麼問題</h2><p>會議記錄工具多半要把錄音上雲、或派機器人進會議；anarlog 讓轉錄與摘要都可以留在自己電腦。</p>
+<h2>適用場景</h2><ul><li>內部敏感會議的逐字稿與摘要</li><li>客戶訪談記錄</li><li>個人每日會議整理</li></ul>
+<h2>建議使用方式</h2><div class="card">適合想做會議逐字稿或會議記錄工具的人：可直接當競品／參考架構。README 說明摘要與對話可接 Ollama 或 LM Studio 等 OpenAI 相容本機伺服器，在本機 Mac 跑模型的人可直接串接；Apple Silicon 可用內建 Whisper 或 Apple Speech 即時轉錄。</div>
+<h2>運作原理</h2><p>Rust workspace（Cargo.toml members：apps/api、apps/cli、crates/*），桌面端以 GPUI 原生 UI；音訊 → 本機轉錄（Soniqo／Apple Speech 即時，或 Whisper 批次）→ 本機或你指定的 LLM 產生摘要 → SQLite 儲存。</p><div class="flow"><span>裝置音訊（無 bot）</span><b>→</b><span>本機轉錄 Whisper / Apple Speech</span><b>→</b><span>LLM 摘要（本機 Ollama 或 BYOK）</span><b>→</b><span>本機 SQLite 筆記</span></div>
+<h2>快速上手</h2><pre>brew install --cask anarlog   # macOS 15 以上</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未閱讀 crates/ 原始碼細節；Windows／Linux 為 beta。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、Cargo.toml（workspace members）（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

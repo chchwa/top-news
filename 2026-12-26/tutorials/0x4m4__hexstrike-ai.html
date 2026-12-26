@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>0x4m4/hexstrike-ai 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>0x4m4/hexstrike-ai</h1>
+<p class="muted">Python｜★ 16,859（本週 +2,115）｜授權 MIT｜建立 2025-07-10｜<a href="https://github.com/0x4m4/hexstrike-ai">GitHub</a></p>
+<p><span class='tag'>ai-penetration-testing</span><span class='tag'>mcp-server</span><span class='tag'>pentesting</span><span class='tag'>ctf-tools</span></p>
+<h2>能做什麼</h2><p>MCP server：讓 Claude、GPT、Copilot 等 MCP 相容 agent 自動調用 150+ 資安工具（nmap、nuclei、sqlmap 等）做滲透測試、漏洞發現、CTF。由 OTT Cybersecurity LLC 開發。</p>
+<h2>解決什麼問題</h2><p>資安測試需要串很多工具、判讀結果；它讓 LLM 透過決策引擎選工具、調參數、串攻擊鏈並產出報告。</p>
+<h2>適用場景</h2><ul><li>取得書面授權的內部滲透測試</li><li>CTF 練習</li><li>自家服務的資安自評（在授權範圍內）</li></ul>
+<h2>建議使用方式</h2><div class="card">這是攻擊性工具，只能在有書面授權的範圍使用（自家系統、測試環境）。多數開發團隊更適合先用 trivy、betterleaks、garak 這類防禦型掃描；若要做紅隊演練，再於隔離網段評估此工具。不建議接到日常開發用的 Claude Code。</div>
+<h2>運作原理</h2><p>AI agent 經 FastMCP 協定連到 hexstrike_mcp.py → hexstrike_server.py（API 伺服器，可自訂 port）→ 決策引擎（工具選擇、參數最佳化）與 12+ 代理（BugBounty、CTF、CVE 情報等）→ 呼叫系統上已安裝的資安工具 → 視覺化報告。</p><div class="flow"><span>MCP 用戶端（Claude 等）</span><b>→</b><span>hexstrike_mcp.py</span><b>→</b><span>hexstrike_server.py</span><b>→</b><span>決策引擎＋代理</span><b>→</b><span>本機資安工具</span><b>→</b><span>報告</span></div>
+<h2>快速上手</h2><pre>git clone https://github.com/0x4m4/hexstrike-ai.git
+cd hexstrike-ai
+python3 -m venv hexstrike-env
+source hexstrike-env/bin/activate
+pip3 install -r requirements.txt</pre><pre>python3 hexstrike_server.py</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>最後一次 push 為 2026-08-03（API pushed_at），近期未更新；未閱讀伺服器原始碼；需自行安裝大量第三方工具。</p>
+<h2>資料來源</h2><p><small>讀取：README.md、hexstrike_server.py、hexstrike_mcp.py（確認存在）（raw.githubusercontent.com，預設分支 master）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>

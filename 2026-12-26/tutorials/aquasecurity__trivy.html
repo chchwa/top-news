@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>aquasecurity/trivy 教學</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e3e0d8;--accent:#2457c5;--tag:#eef2fb;--warn:#a5540a}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a0a3a8;--card:#1d1e21;--line:#33353a;--accent:#7aa2ff;--tag:#24304a;--warn:#f0a35e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin-top:2em;border-bottom:2px solid var(--line);padding-bottom:.3em}h3{font-size:1.08rem;margin-top:1.4em}
+a{color:var(--accent)}small,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card);margin:12px 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--tag);position:sticky;top:0}
+.tag{display:inline-block;background:var(--tag);border-radius:6px;padding:0 6px;font-size:.78rem;margin:1px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--tag);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.88rem}
+.flow b{color:var(--accent)}
+nav.toc a{display:inline-block;margin:3px 8px 3px 0}
+ul{padding-left:1.3em}
+</style></head><body><main>
+<p><a href="../index.html">← 回週報</a></p>
+<h1>aquasecurity/trivy</h1>
+<p class="muted">Go｜★ 41,378（本週 +711）｜授權 Apache-2.0｜建立 2019-04-11｜<a href="https://github.com/aquasecurity/trivy">GitHub</a></p>
+<p><span class='tag'>devsecops</span><span class='tag'>vulnerability-scanners</span><span class='tag'>iac</span><span class='tag'>kubernetes</span><span class='tag'>containers</span></p>
+<h2>能做什麼</h2><p>全方位安全掃描器：對容器映像、檔案系統、遠端 Git repo、VM 映像、Kubernetes 掃描已知漏洞（CVE）、IaC 設定錯誤、密鑰、授權，並產出 SBOM。</p>
+<h2>解決什麼問題</h2><p>一個工具涵蓋依賴漏洞、設定錯誤與密鑰外洩，容易放進 CI。</p>
+<h2>適用場景</h2><ul><li>CI 中掃 Docker 映像</li><li>上線前掃專案目錄</li><li>K8s 叢集定期掃描</li></ul>
+<h2>建議使用方式</h2><div class="card">適合用 docker compose 部署的中小型團隊立刻採用：在 compose 流程中加 trivy image 與 trivy fs，放進 CI（GitHub Actions、Gitea Actions 等）；用 AI agent 寫程式的團隊，也可放進驗收階段，讓 agent 產生的程式先過掃描。</div>
+<h2>運作原理</h2><p>targets（映像、檔案系統、repo、VM、K8s）× scanners（漏洞、設定、密鑰、授權）；比對漏洞資料庫產生報告；可輸出 SBOM。</p><div class="flow"><span>Target（image/fs/repo/k8s）</span><b>→</b><span>套件與設定盤點（SBOM）</span><b>→</b><span>比對漏洞庫／規則</span><b>→</b><span>報告</span></div>
+<h2>快速上手</h2><pre>brew install trivy</pre><pre>trivy image python:3.4-alpine</pre><pre>trivy fs --scanners vuln,secret,misconfig myproject/</pre>
+<p class="note">以上指令摘自 README，本週報未執行任何指令。安裝前請自行閱讀原始碼與安裝腳本。</p>
+<h2>未能核實／未讀到的部分</h2><p>未讀原始碼；漏洞資料庫更新機制詳見官方文件。</p>
+<h2>資料來源</h2><p><small>讀取：README.md（raw.githubusercontent.com，預設分支 main）；metadata：api.github.com/search/repositories；本週成長：GitHub trending 週榜。查證 2026-12-26 07:31–07:40（台北時間）。</small></p>
+</main></body></html>
